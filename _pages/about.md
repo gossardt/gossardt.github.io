@@ -1,17 +1,14 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
-subtitle:
+subtitle: Robotics Researcher and Engineer
 
 profile:
   align: left
   image: prof_pic.jpg
   image_circular: false # crops the image to make it circular
-  more_info: >
-    <p>PhD student in Robotics</p>
 
-selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 
 announcements:
@@ -25,7 +22,27 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-I am a PhD student in Robotics at the University of Tübingen under the supervision of Prof. [Andreas Zell](https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/lehrstuehle/kognitive-systeme/the-chair/staff/prof-dr-andreas-zell/) and Prof. [Georg Martius](https://uni-tuebingen.de/fakultaeten/mathematisch-naturwissenschaftliche-fakultaet/fachbereiche/informatik/lehrstuehle/distributed-intelligence/team/prof-dr-georg-martius/), in collaboration with Sony AI as part of the [Ace project](https://ace.ai.sony/).
-My research focused on enabling table tennis robots to understand and exploit spin, requiring advances in perception, physical modeling, and control.
+<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url | bust_file_cache }}">
 
-I enjoy building complete robotic systems that bridge the gap between theory and deployment, combining rigorous modeling with practical engineering to solve challenging real-world problems.
+<div class="research-intro" markdown="1">
+
+<p class="research-lead">I’m interested in controlling highly dynamic robotic systems, from sensing and state estimation through dynamics modeling, motion planning, and control on hardware.</p>
+
+In table tennis, a robot has a fraction of a second to predict where the ball will go, and spin changes both its flight and its bounce. During my PhD at the University of Tübingen, in collaboration with Sony AI on the [Ace project](https://ace.ai.sony/), I worked on estimating spin from event cameras and bounce sounds, modeling how the ball rebounds from different racket rubbers, and using hybrid optimal control to plan spin-controlled serves. Accurately modeling ball dynamics also helped us build [TT4D]({{ '/publications/#rahmanian2026tt4d' | relative_url }}), a dataset of about 150 hours of table tennis reconstructed in 3D from single-camera match videos.
+
+I’m on the Whole Body Control team at Wandercraft.
+
+<div class="portfolio-actions">
+  <a class="portfolio-action portfolio-action-primary" href="{{ '/publications/' | relative_url }}">Publications</a>
+  <a class="portfolio-action" href="{{ '/cv/' | relative_url }}">CV</a>
+</div>
+
+</div>
+
+<section class="publications latest-publications" aria-labelledby="latest-publications">
+
+<h2 id="latest-publications">Latest publications</h2>
+
+{% bibliography --group_by none --max 3 %}
+
+</section>

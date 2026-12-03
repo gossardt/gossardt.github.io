@@ -46,16 +46,16 @@ test("mobile navbar can expand/collapse", async ({ page }, testInfo) => {
   await expect(nav).not.toHaveClass(/show/);
 });
 
-test("repositories page renders external stat cards with deterministic fixtures", async ({ page }) => {
+test("repositories page links directly to the code", async ({ page }) => {
   await preparePage(page, "light");
   await page.goto("/al-folio/repositories/", { waitUntil: "networkidle" });
   await stabilizeVisuals(page);
 
-  const repoImages = page.locator('img[src*="github-readme-stats"], img[src*="github-profile-trophy"]');
-  await expect(repoImages.first()).toBeVisible();
-
-  const renderedCount = await repoImages.evaluateAll((images) => images.filter((img) => img.complete && img.naturalWidth > 0).length);
-  expect(renderedCount).toBeGreaterThan(0);
+  for (const repo of ["cogsys-tuebingen/blurball", "Nimsi123/tt4d"]) {
+    const link = page.getByRole("link", { name: repo, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", `https://github.com/${repo}`);
+  }
 });
 
 test("blog pagination uses core Tailwind-native styling contract", async ({ page }) => {

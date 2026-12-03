@@ -1,11 +1,13 @@
 ---
 layout: page
 permalink: /repositories/
-title: repositories
+title: Repositories
 description:
 nav: true
 nav_order: 4
 ---
+
+<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url | bust_file_cache }}">
 
 {% if site.data.repositories.github_users %}
 
@@ -37,11 +39,19 @@ nav_order: 4
 
 {% if site.data.repositories.github_repos %}
 
-## GitHub Repositories
-
-<div class="repositories d-flex flex-wrap flex-md-row flex-column justify-content-between align-items-center">
+<ul class="repository-list">
   {% for repo in site.data.repositories.github_repos %}
-    {% include repository/repo.liquid repository=repo %}
+    <li>
+      <a href="https://github.com/{{ repo.path }}" aria-labelledby="repo-{{ forloop.index }}" aria-describedby="repo-description-{{ forloop.index }} repo-meta-{{ forloop.index }}">
+        <strong id="repo-{{ forloop.index }}"><i class="fa-solid fa-book-bookmark" aria-hidden="true"></i> {{ repo.path }}</strong>
+        <span id="repo-description-{{ forloop.index }}">{{ repo.description }}</span>
+        <span class="repository-meta" id="repo-meta-{{ forloop.index }}">
+          <span class="repository-language">{{ repo.language }}</span>
+          <span><i class="fa-regular fa-star" aria-hidden="true"></i> <span class="sr-only">Stars</span> {{ repo.stars }}</span>
+          <span><i class="fa-solid fa-code-fork" aria-hidden="true"></i> <span class="sr-only">Forks</span> {{ repo.forks }}</span>
+        </span>
+      </a>
+    </li>
   {% endfor %}
-</div>
+</ul>
 {% endif %}

@@ -1,14 +1,13 @@
 ---
 layout: page
 permalink: /teaching/
-title: teaching
-description: Course materials, schedules, and resources for classes taught.
+title: Teaching
 nav: true
 nav_order: 6
 calendar: false
 ---
 
-## Teaching
+<link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url | bust_file_cache }}">
 
 **Teaching Assistant, University of Tübingen**  
 Mobile Robot Practical Course, 2022-2025.

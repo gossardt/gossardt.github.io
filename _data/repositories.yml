@@ -1,12 +1,44 @@
 github_users:
 
-repo_description_lines_max: 2
-
+# Star and fork counts from the GitHub API on 2026-12-03.
 github_repos:
-  - cogsys-tuebingen/blurball
-  - gossardt/tt_rackets
-  - cogsys-tuebingen/tt3d
-  - cogsys-tuebingen/biasbench
-  - cogsys-tuebingen/ewand
-  - cogsys-tuebingen/spindoe
-  - cogsys-tuebingen/tt_sounds
+  - path: cogsys-tuebingen/blurball
+    description: Table tennis ball tracking with joint motion-blur estimation.
+    language: Python
+    stars: 62
+    forks: 19
+  - path: gossardt/tt_rackets
+    description: Data and models for how balls rebound from different racket rubbers.
+    language: Python
+    stars: 13
+    forks: 0
+  - path: cogsys-tuebingen/tt3d
+    description: 3D ball trajectories and camera calibration from monocular table tennis video.
+    language: Python
+    stars: 54
+    forks: 9
+  - path: Nimsi123/tt4d
+    description: A pipeline and dataset for 4D reconstruction of table tennis matches.
+    language: Python
+    stars: 8
+    forks: 2
+  - path: cogsys-tuebingen/biasbench
+    description: A reproducible benchmark for tuning event-camera biases.
+    language: Shell
+    stars: 3
+    forks: 0
+  - path: cogsys-tuebingen/ewand
+    description: Extrinsic calibration for wide-baseline frame and event cameras.
+    language: C++
+    stars: 7
+    forks: 0
+  - path: cogsys-tuebingen/spindoe
+    description: Ball orientation and spin estimation from a dot pattern.
+    language: Python
+    stars: 27
+    forks: 10
+  - path: cogsys-tuebingen/tt_sounds
+    description: A racket–ball bounce audio dataset and spin classification code.
+    language: Python
+    stars: 4
+    forks: 1

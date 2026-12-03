@@ -8,11 +8,11 @@ middle_name:
 last_name: Gossard
 contact_note: >
 description: > # the ">" symbol means to ignore newlines until "footer_text:"
-  Personal academic website of Thomas Gossard, PhD student in Robotics at the University of Tübingen.
+  Thomas Gossard, robotics researcher and engineer working on control, state estimation, and perception for dynamic robotic systems.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
-keywords: robotics, control
+keywords: robotics, whole-body control, state estimation, robot perception
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
 icon: # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
@@ -89,7 +89,7 @@ posts_in_search: false
 bib_search: true
 
 # Dimensions
-max_width: 1300px
+max_width: 1080px
 
 # -----------------------------------------------------------------------------
 # Open Graph & Schema.org
@@ -389,6 +389,8 @@ scholar:
   details_link: Details
 
   query: "@*"
+  sort_by: year,month
+  order: descending
   group_by: year
   group_order: descending
 
