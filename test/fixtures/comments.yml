@@ -1,0 +1,17 @@
+defaults:
+  - scope: { path: "_posts", type: posts }
+    values: { published: false }
+  - scope: { path: "_posts/2022-12-10-giscus-comments.md", type: posts }
+    values: { published: true }
+  - scope: { path: "_posts/2015-10-20-disqus-comments.md", type: posts }
+    values: { published: true }
+  - scope: { path: "_posts/2018-12-22-distill.md", type: posts }
+    values: { published: true }
+
+giscus:
+  repo: alshedivat/al-folio
+  repo_id: R_kgDOExample
+  category: Comments
+  category_id: DIC_kwDOExample
+
+disqus_shortname: comments-fixture

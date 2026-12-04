@@ -69,7 +69,7 @@ bundle exec jekyll build
 If your change touches visual tests, install Playwright browsers once and run:
 
 ```bash
-npx playwright install chromium webkit
+npx playwright install chromium
 npm run test:visual
 ```
 

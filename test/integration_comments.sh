@@ -2,7 +2,6 @@
 set -euo pipefail
 
 tmp_dir="$(mktemp -d)"
-tmp_override="${tmp_dir}/comments-test-override.yml"
 tmp_site="${tmp_dir}/site"
 
 cleanup() {
@@ -10,15 +9,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-cat >"${tmp_override}" <<'YAML'
-giscus:
-  repo: alshedivat/al-folio
-  repo_id: R_kgDOExample
-  category: Comments
-  category_id: DIC_kwDOExample
-YAML
-
-bundle exec jekyll build --config "_config.yml,${tmp_override}" -d "${tmp_site}" >/dev/null
+bundle exec jekyll build --config "_config.yml,test/fixtures/comments.yml" -d "${tmp_site}" >/dev/null
 
 giscus_page="${tmp_site}/blog/2022/giscus-comments/index.html"
 disqus_page="${tmp_site}/blog/2015/disqus-comments/index.html"
@@ -30,6 +21,7 @@ if grep -q 'giscus comments misconfigured' "${giscus_page}"; then
 fi
 
 grep -q 'id="disqus_thread"' "${disqus_page}"
-grep -q '.disqus.com/embed.js' "${disqus_page}"
+grep -qF '"comments-fixture"' "${disqus_page}"
+grep -qF '.disqus.com/embed.js' "${disqus_page}"
 
 echo "comments integration checks passed"
